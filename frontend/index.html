@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaSign - Salud Digital</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <meta name="theme-color" content="#00A99D">
+
+    <!-- External Libraries -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- App Shell -->
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-heart-pulse"></i> VitaSign</div>
+        <div class="nav-links">
+            <a href="#" data-target="landing" class="active">Inicio</a>
+            <a href="#" data-target="dashboard" id="nav-dashboard" style="display:none;">Monitor</a>
+            <a href="#" data-target="history" id="nav-history" style="display:none;">Historial</a>
+            <a href="#" data-target="guides">Guías</a>
+            <a href="#" data-target="profile" id="nav-profile" style="display:none;">Perfil</a>
+            <a href="#" data-target="login" id="nav-login">Login</a>
+            <button id="install-btn" class="btn-secondary"
+                style="display: none; margin-left: 10px; padding: 5px 10px; font-size: 0.9rem;">📲 Instalar</button>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <!-- SECCIÓN: LANDING (Antes Home) -->
+        <section id="landing" class="active-section">
+            <!-- A. HERO SECTION -->
+            <header class="hero-section">
+                <div class="hero-content" data-aos="fade-up">
+                    <h1>VitaSign: Tu Salud en Tiempo Real</h1>
+                    <p>Monitoreo cardíaco accesible, inteligente y conectado. La tecnología que cuida de ti y de los
+                        tuyos.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="navigateTo('login')">Iniciar Sesión</button>
+                        <button class="btn-outline"
+                            onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Conocer
+                            Más</button>
+                    </div>
+                </div>
+                <div class="hero-image" data-aos="fade-left">
+                    <!-- Placeholder visual médico -->
+                    <i class="fa-solid fa-heart-pulse fa-10x" style="color: rgba(255,255,255,0.8);"></i>
+                </div>
+            </header>
+
+            <!-- B. QUIÉNES SOMOS (UTSC) -->
+            <div id="about" class="section-container" data-aos="fade-up">
+                <div class="about-header">
+                    <h2>Innovación con Sello Universitario</h2>
+                    <p>Somos un equipo multidisciplinario de la <strong>Universidad Tecnológica de Santa Catarina, Nuevo
+                            León (UTSC)</strong>. Nuestro objetivo es democratizar la salud preventiva, fusionando la
+                        ingeniería y el desarrollo de software para llevar seguridad y bienestar a cada hogar.</p>
+                </div>
+                <div class="university-logo">
+                    <i class="fa-solid fa-graduation-cap fa-3x" style="color: var(--primary-color);"></i>
+                    <span>UTSC</span>
+                </div>
+            </div>
+
+            <!-- C. NUESTRO EQUIPO -->
+            <div class="section-container team-section">
+                <h2 data-aos="fade-up">Nuestro Equipo</h2>
+                <div class="team-grid">
+                    <!-- Integrante 1 -->
+                    <div class="team-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="member-photo">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h3>Omar Natanael Pérez Hernández</h3>
+                        <span class="role">Desarrollador Full Stack</span>
+                    </div>
+                    <!-- Integrante 2 -->
+                    <div class="team-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="member-photo">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h3>María Guadalupe Colunga Cruz</h3>
+                        <span class="role">Diseñadora y Analista</span>
+                    </div>
+                    <!-- Integrante 3 -->
+                    <div class="team-card" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="member-photo">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3>Alexis Gabriel Hernández Vázquez</h3>
+                        <span class="role">Ingeniero y Creador en Hardware</span>
+                    </div>
+                    <!-- Integrante 4 -->
+                    <div class="team-card" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="member-photo">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h3>José Antonio Arenas Robles</h3>
+                        <span class="role">Analista</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D. EL PRODUCTO -->
+            <div class="section-container product-section" data-aos="fade-right">
+                <div class="product-info">
+                    <h2>Tecnología al Servicio de la Vida</h2>
+                    <p>VitaSign integra la potencia de un microcontrolador <strong>Arduino Uno</strong> con conectividad
+                        <strong>Bluetooth HC-05</strong> (y Serial) y sensores de pulso de alta precisión. Un diseño
+                        compacto que se comunica en tiempo real con nuestra plataforma Web PWA.</p>
+                </div>
+                <div class="product-visual">
+                    <i class="fa-brands fa-bluetooth-b fa-5x"></i>
+                    <i class="fa-solid fa-microchip fa-5x"></i>
+                </div>
+            </div>
+
+            <!-- E. MOTIVACIÓN -->
+            <div class="motivation-banner" data-aos="fade-up">
+                <h3>"Porque cada latido cuenta, estamos aquí para escucharlo."</h3>
+            </div>
+
+            <!-- F. FOOTER -->
+            <footer class="landing-footer">
+                <p>Derechos reservados © 2024 VitaSign Team - UTSC</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </footer>
+        </section>
+
+        <!-- SECCIÓN: LOGIN -->
+        <section id="login">
+            <div class="auth-container">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+                <p>¿No tienes cuenta? <a href="#" onclick="navigateTo('register')">Regístrate</a></p>
+                <p><a href="#" onclick="startRecoveryFlow()">¿Olvidaste tu contraseña?</a></p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: REGISTER -->
+        <section id="register">
+            <div class="auth-container">
+                <h2>Registro</h2>
+                <form id="register-form">
+                    <input type="text" id="register-username" placeholder="Nombre de Usuario" required>
+                    <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                    <input type="password" id="register-password" placeholder="Contraseña" required>
+
+                    <div class="form-row">
+                        <input type="number" id="register-age" placeholder="Edad" required>
+                        <input type="number" id="register-weight" placeholder="Peso (kg)" required>
+                        <input type="number" id="register-height" placeholder="Altura (cm)" required>
+                    </div>
+
+                    <input type="text" id="register-contact" placeholder="Contacto de Emergencia" required>
+                    <input type="tel" id="register-phone" placeholder="Teléfono de Emergencia" required>
+
+                    <button type="submit" class="btn-primary">Registrarse</button>
+                </form>
+                <p>¿Ya tienes cuenta? <a href="#" onclick="navigateTo('login')">Inicia Sesión</a></p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: DASHBOARD -->
+        <section id="dashboard">
+            <div class="dashboard-header">
+                <h2>Monitor Cardíaco</h2>
+                <button id="connect-serial" class="btn-secondary"><i class="fa-solid fa-plug"></i> Conectar
+                    Sensor</button>
+            </div>
+
+            <div class="monitor-display">
+                <div id="bpm-circle" class="bpm-circle">
+                    <span id="bpm-value">--</span>
+                    <span class="bpm-unit">BPM</span>
+                </div>
+                <p id="connection-status">Desconectado</p>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <h4>Estado</h4>
+                    <span id="stat-status">--</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Último</h4>
+                    <span id="stat-last">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: HISTORY (Charts) -->
+        <section id="history">
+            <h2>Historial y Estadísticas</h2>
+            <div class="charts-wrapper">
+                <div class="chart-container">
+                    <canvas id="bpmChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+            <div class="stats-summary">
+                <div class="stat-box">
+                    <h4>Máx</h4><span id="hist-max">--</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Mín</h4><span id="hist-min">--</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Prom</h4><span id="hist-avg">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: GUIDES -->
+        <section id="guides">
+            <h2>Guías de Salud</h2>
+            <div id="guides-container" class="cards-container">
+                <!-- JS will populate this -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PROFILE -->
+        <section id="profile">
+            <h2>Mi Perfil</h2>
+            <div class="auth-container" style="max-width: 600px;">
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="profile-email-input" readonly disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de Usuario</label>
+                        <input type="text" id="profile-username" readonly disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Contacto de Emergencia</label>
+                        <input type="text" id="profile-emergency-contact" readonly disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono de Emergencia</label>
+                        <input type="tel" id="profile-emergency-phone" readonly disabled>
+                    </div>
+                </form>
+                <br>
+                <button onclick="logout()" class="btn-danger" style="width: 100%;">Cerrar Sesión</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio para Alarma -->
+    <audio id="alarm-sound" src="assets/alarm.mp3" preload="auto"></audio>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/guides.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('SW registrado', reg))
+                .catch(err => console.log('SW error', err));
+        }
+    </script>
+</body>
+
+</html>

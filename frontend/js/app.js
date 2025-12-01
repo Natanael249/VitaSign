@@ -1,6 +1,6 @@
 // Global State
 let currentUser = null;
-const API_URL = 'http://localhost:3000/api';
+const API_URL = 'https://vitasign-backend.onrender.com/api';
 
 // Navigation Logic
 function navigateTo(targetId) {
